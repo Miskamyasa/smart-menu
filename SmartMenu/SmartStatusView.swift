@@ -17,6 +17,7 @@ final class SmartStatusModel: ObservableObject {
 
 struct SmartStatusView: View {
     @ObservedObject var memory: MemoryMonitor
+    @ObservedObject var battery: BatteryMonitor
     @StateObject private var model = SmartStatusModel()
 
     var body: some View {
@@ -28,6 +29,7 @@ struct SmartStatusView: View {
             VStack(alignment: .leading, spacing: 18) {
                 memorySection
                     .padding(.horizontal, 14)
+                batterySection
                 diskSection
             }
             .padding(.vertical, 14)
@@ -36,10 +38,10 @@ struct SmartStatusView: View {
 
             footer
         }
-        .frame(width: 420)
+        .frame(width: 380)
         // No fixed color scheme: semantic colors and materials throughout
         // follow the system Light/Dark appearance (and accent) automatically.
-        .task { model.refresh() }
+        .task { refreshAll() }
     }
 
     private var header: some View {
@@ -74,6 +76,20 @@ struct SmartStatusView: View {
         }
     }
 
+    // MARK: - Battery
+
+    /// Hidden on Macs without an internal battery (for example, desktop models).
+    @ViewBuilder
+    private var batterySection: some View {
+        if let snapshot = battery.snapshot {
+            VStack(alignment: .leading, spacing: 8) {
+                sectionHeader("Battery")
+                    .padding(.horizontal, 14)
+                FieldRows(fields: BatteryInfo.fields(from: snapshot))
+            }
+        }
+    }
+
     // MARK: - Disk
 
     private var diskSection: some View {
@@ -100,12 +116,7 @@ struct SmartStatusView: View {
             .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
             .padding(.horizontal, 14)
         } else {
-            VStack(spacing: 0) {
-                ForEach(Array(model.fields.enumerated()), id: \.element.id) { index, field in
-                    SmartFieldRow(field: field)
-                        .background(index.isMultiple(of: 2) ? Color.clear : Color.primary.opacity(0.04))
-                }
-            }
+            FieldRows(fields: model.fields)
         }
     }
 
@@ -113,7 +124,7 @@ struct SmartStatusView: View {
 
     private var footer: some View {
         HStack {
-            Button { model.refresh() } label: {
+            Button { refreshAll() } label: {
                 Label("Refresh", systemImage: "arrow.clockwise")
             }
 
@@ -128,6 +139,11 @@ struct SmartStatusView: View {
         .padding(.vertical, 10)
     }
 
+    private func refreshAll() {
+        model.refresh()
+        battery.refresh()
+    }
+
     private func sectionHeader(_ title: String) -> some View {
         Text(title.uppercased())
             .font(.caption2.weight(.semibold))
@@ -136,18 +152,36 @@ struct SmartStatusView: View {
     }
 }
 
+private struct FieldRows: View {
+    let fields: [SMARTField]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(Array(fields.enumerated()), id: \.element.id) { index, field in
+                SmartFieldRow(field: field)
+                    .background(index.isMultiple(of: 2) ? Color.clear : Color.primary.opacity(0.04))
+            }
+        }
+    }
+}
+
 private struct SmartFieldRow: View {
     let field: SMARTField
 
     var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(field.label)
-                .font(.callout)
-            Spacer(minLength: 16)
-            Text(field.value)
-                .font(.callout.monospacedDigit())
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.trailing)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(field.label)
+                    .font(.callout)
+                Spacer(minLength: 16)
+                Text(field.value)
+                    .font(.callout.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.trailing)
+            }
+            if let fraction = field.fraction {
+                UsageBar(fraction: fraction)
+            }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 7)

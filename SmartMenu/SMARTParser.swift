@@ -3,6 +3,8 @@ import Foundation
 struct SMARTField: Identifiable, Equatable {
     let label: String
     let value: String
+    /// Set when the value is a ratio worth drawing as a bar.
+    var fraction: Double?
 
     var id: String { label }
 }
@@ -19,8 +21,6 @@ struct DiskSMARTSnapshot: Equatable {
     var powerCycles: UInt64
     var powerOnHours: UInt64
     var unsafeShutdowns: UInt64
-    var mediaErrors: UInt64
-    var errorLogEntries: UInt64
 }
 
 enum DiskInfo {
@@ -35,8 +35,6 @@ enum DiskInfo {
             SMARTField(label: "Power Cycles", value: grouped(snapshot.powerCycles)),
             SMARTField(label: "Power On Hours", value: grouped(snapshot.powerOnHours)),
             SMARTField(label: "Unsafe Shutdowns", value: grouped(snapshot.unsafeShutdowns)),
-            SMARTField(label: "Media and Data Integrity Errors", value: grouped(snapshot.mediaErrors)),
-            SMARTField(label: "Error Information Log Entries", value: grouped(snapshot.errorLogEntries)),
         ]
     }
 

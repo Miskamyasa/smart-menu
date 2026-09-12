@@ -84,8 +84,6 @@ static uint64_t Low64(const uint64_t value[2]) { return value[0]; }
         reading.powerCycles = Low64(smart.POWER_CYCLES);
         reading.powerOnHours = Low64(smart.POWER_ON_HOURS);
         reading.unsafeShutdowns = Low64(smart.UNSAFE_SHUTDOWNS);
-        reading.mediaErrors = Low64(smart.MEDIA_ERRORS);
-        reading.errorLogEntries = Low64(smart.NUM_ERROR_INFO_LOG_ENTRIES);
         reading.model = [self modelFromInterface:interface];
     }
 

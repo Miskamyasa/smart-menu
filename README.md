@@ -7,6 +7,7 @@ A minimal SwiftUI macOS menu bar app for system monitoring.
 The menu bar shows a square gauge that fills with current memory usage. Clicking it opens a panel with:
 
 - **Memory** — used / total and a live usage bar, refreshed every second.
+- **Battery** — charge cycles, temperature, charge level and health, and charging power.
 - **Disk** — NVMe S.M.A.R.T. health: temperature, wear, data written, power-on hours, and more.
 
 SMART data is read directly through IOKit — no external tools, no admin rights. The UI follows the system Light/Dark appearance automatically.
@@ -32,6 +33,7 @@ make test      # run unit tests
 ## Notes
 
 - The Disk section uses the NVMe SMART log via IOKit (`IONVMeSMARTInterface`); the Disk section is empty on Macs without an NVMe drive.
+- The Battery section reads the `AppleSmartBattery` service via IOKit; it is hidden on Macs without an internal battery.
 - The app runs unsandboxed, so it is distributed outside the Mac App Store as a notarized DMG (`make dmg`).
 
 ## Releasing (for forks)

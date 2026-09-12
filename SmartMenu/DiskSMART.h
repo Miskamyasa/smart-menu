@@ -13,8 +13,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic) uint64_t powerCycles;
 @property (nonatomic) uint64_t powerOnHours;
 @property (nonatomic) uint64_t unsafeShutdowns;
-@property (nonatomic) uint64_t mediaErrors;
-@property (nonatomic) uint64_t errorLogEntries;
 @end
 
 /// Reads NVMe SMART data directly via IOKit — no external tools required.

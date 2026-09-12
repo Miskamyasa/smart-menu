@@ -15,6 +15,10 @@
 		A00000000000000000000042 /* DiskService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000052 /* DiskService.swift */; };
 		A00000000000000000000043 /* DiskSMART.m in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000053 /* DiskSMART.m */; };
 		A00000000000000000000044 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000056 /* Assets.xcassets */; };
+		A00000000000000000000045 /* BatteryInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000057 /* BatteryInfo.swift */; };
+		A00000000000000000000046 /* BatteryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000058 /* BatteryService.swift */; };
+		A00000000000000000000047 /* BatteryInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000059 /* BatteryInfoTests.swift */; };
+		A00000000000000000000048 /* BatteryInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000057 /* BatteryInfo.swift */; };
 		A00000000000000000000005 /* SMARTParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* SMARTParserTests.swift */; };
 		A00000000000000000000006 /* SMARTParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000013 /* SMARTParser.swift */; };
 /* End PBXBuildFile section */
@@ -32,6 +36,9 @@
 		A00000000000000000000054 /* DiskSMART.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DiskSMART.h; sourceTree = "<group>"; };
 		A00000000000000000000055 /* SmartMenu-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SmartMenu-Bridging-Header.h"; sourceTree = "<group>"; };
 		A00000000000000000000056 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A00000000000000000000057 /* BatteryInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryInfo.swift; sourceTree = "<group>"; };
+		A00000000000000000000058 /* BatteryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryService.swift; sourceTree = "<group>"; };
+		A00000000000000000000059 /* BatteryInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryInfoTests.swift; sourceTree = "<group>"; };
 		A00000000000000000000015 /* SMARTParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMARTParserTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -63,6 +70,8 @@
 				A00000000000000000000054 /* DiskSMART.h */,
 				A00000000000000000000055 /* SmartMenu-Bridging-Header.h */,
 				A00000000000000000000056 /* Assets.xcassets */,
+				A00000000000000000000057 /* BatteryInfo.swift */,
+				A00000000000000000000058 /* BatteryService.swift */,
 			);
 			path = SmartMenu;
 			sourceTree = "<group>";
@@ -71,6 +80,7 @@
 			isa = PBXGroup;
 			children = (
 				A00000000000000000000015 /* SMARTParserTests.swift */,
+				A00000000000000000000059 /* BatteryInfoTests.swift */,
 			);
 			path = SmartMenuTests;
 			sourceTree = "<group>";
@@ -151,8 +161,8 @@
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
-		A00000000000000000000024 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( A00000000000000000000001, A00000000000000000000002, A00000000000000000000003, A00000000000000000000040, A00000000000000000000041, A00000000000000000000042, A00000000000000000000043, ); runOnlyForDeploymentPostprocessing = 0; };
-		A00000000000000000000025 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( A00000000000000000000005, A00000000000000000000006, ); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000024 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( A00000000000000000000001, A00000000000000000000002, A00000000000000000000003, A00000000000000000000040, A00000000000000000000041, A00000000000000000000042, A00000000000000000000043, A00000000000000000000045, A00000000000000000000046, ); runOnlyForDeploymentPostprocessing = 0; };
+		A00000000000000000000025 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( A00000000000000000000005, A00000000000000000000006, A00000000000000000000047, A00000000000000000000048, ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */

@@ -1,44 +1,71 @@
 import SwiftUI
 import AppKit
 
-/// The `app` SF Symbol (a rounded square) used as a tank that fills bottom-up
-/// by `fraction`: the `app.fill` glyph is clipped to the bottom portion and
-/// the `app` outline is drawn on top so the empty part still reads as a frame.
-struct MemorySquare: View {
-    var fraction: Double
+/// Two tanks that fill bottom-up: memory usage on the left, battery charge on
+/// the right. The battery tank is dropped on Macs without a battery.
+struct MenuBarTanks: View {
+    var memoryFraction: Double
+    var batteryFraction: Double?
 
     var body: some View {
-        ZStack {
-            Image(systemName: "app.fill")
-                .mask {
-                    GeometryReader { geometry in
-                        Rectangle()
-                            .frame(height: geometry.size.height * fraction)
-                            .frame(maxHeight: .infinity, alignment: .bottom)
-                    }
-                }
-            Image(systemName: "app")
+        HStack(spacing: 2) {
+            tank(fraction: memoryFraction)
+            if let batteryFraction {
+                tank(fraction: batteryFraction)
+            }
         }
         .foregroundStyle(.primary)
-        .accessibilityLabel("Memory usage \(Int((fraction * 100).rounded())) percent")
+        .accessibilityLabel(accessibilityLabel)
+    }
+
+    /// The outline is inset with `strokeBorder` so the stroke is not clipped at
+    /// the tank edges, which made the corners look uneven.
+    private func tank(fraction: Double) -> some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 2.5)
+                .strokeBorder(lineWidth: 1.25)
+            GeometryReader { geometry in
+                RoundedRectangle(cornerRadius: 1)
+                    .frame(height: geometry.size.height * fraction)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+            }
+            .padding(2.5)
+        }
+        .frame(width: 8)
+    }
+
+    private var accessibilityLabel: String {
+        let memory = "Memory usage \(Int((memoryFraction * 100).rounded())) percent"
+        guard let batteryFraction else { return memory }
+        return memory + ", battery \(Int((batteryFraction * 100).rounded())) percent"
     }
 }
 
-/// A flat horizontal usage bar for inside the panel — no battery chrome,
-/// just a track and a pressure-colored fill.
-struct MemoryUsageBar: View {
+/// A flat horizontal bar for inside the panel — no battery chrome,
+/// just a track and a fill.
+struct UsageBar: View {
     var fraction: Double
+    var fill: Color = .primary
 
     var body: some View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
                 Capsule().fill(.quaternary)
                 Capsule()
-                    .fill(memoryPressureColor(for: fraction))
+                    .fill(fill)
                     .frame(width: max(4, geometry.size.width * fraction))
             }
         }
         .frame(height: 6)
+    }
+}
+
+/// The memory bar adds the pressure color cue on top of `UsageBar`.
+struct MemoryUsageBar: View {
+    var fraction: Double
+
+    var body: some View {
+        UsageBar(fraction: fraction, fill: memoryPressureColor(for: fraction))
     }
 }
 
@@ -47,11 +74,10 @@ struct MemoryUsageBar: View {
 /// which the menu bar tints to match its appearance (Light/Dark) automatically.
 @MainActor
 enum MenuBarGauge {
-    static func image(fraction: Double) -> NSImage {
+    static func image(memoryFraction: Double, batteryFraction: Double?) -> NSImage {
         let renderer = ImageRenderer(content:
-            MemorySquare(fraction: fraction)
-                .font(.system(size: 15, weight: .regular))
-                .frame(width: 16, height: 16)
+            MenuBarTanks(memoryFraction: memoryFraction, batteryFraction: batteryFraction)
+                .frame(width: batteryFraction == nil ? 8 : 18, height: 15)
         )
         renderer.scale = NSScreen.main?.backingScaleFactor ?? 2
         guard let image = renderer.nsImage else { return NSImage() }

@@ -10,9 +10,7 @@ final class DiskInfoTests: XCTestCase {
         dataUnitsWritten: 86_816_732,
         powerCycles: 293,
         powerOnHours: 1_566,
-        unsafeShutdowns: 20,
-        mediaErrors: 0,
-        errorLogEntries: 0
+        unsafeShutdowns: 20
     )
 
     func testExposesExpectedLabels() {
@@ -21,7 +19,6 @@ final class DiskInfoTests: XCTestCase {
             "Model Number", "Temperature", "Used", "Available Spare",
             "Data Units Read", "Data Units Written", "Power Cycles",
             "Power On Hours", "Unsafe Shutdowns",
-            "Media and Data Integrity Errors", "Error Information Log Entries",
         ])
     }
 

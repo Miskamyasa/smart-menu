@@ -19,9 +19,7 @@ private extension DiskSMARTSnapshot {
             dataUnitsWritten: reading.dataUnitsWritten,
             powerCycles: reading.powerCycles,
             powerOnHours: reading.powerOnHours,
-            unsafeShutdowns: reading.unsafeShutdowns,
-            mediaErrors: reading.mediaErrors,
-            errorLogEntries: reading.errorLogEntries
+            unsafeShutdowns: reading.unsafeShutdowns
         )
     }
 }
