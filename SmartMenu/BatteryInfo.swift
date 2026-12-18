@@ -16,13 +16,13 @@ enum BatteryInfo {
         let charge = fraction(snapshot.currentCapacity, of: snapshot.maxCapacity)
         let health = fraction(snapshot.maxCapacity, of: snapshot.designCapacity)
         return [
+            SMARTField(label: "Battery Health", value: percent(health), fraction: health),
+            SMARTField(label: "Charge Percentage", value: percent(charge), fraction: charge),
+//            SMARTField(label: "Battery Charge", value: "\(DiskInfo.grouped(UInt64(snapshot.currentCapacity))) mAh"),
+            SMARTField(label: "Charging With", value: String(format: "%.1f W", snapshot.chargingWatts)),
             SMARTField(label: "Charge Cycles", value: DiskInfo.grouped(snapshot.cycleCount)),
             SMARTField(label: "Temperature",
                        value: "\(String(format: "%.1f", Double(snapshot.temperatureCentiCelsius) / 100)) Celsius"),
-            SMARTField(label: "Battery Charge", value: "\(DiskInfo.grouped(UInt64(snapshot.currentCapacity))) mAh"),
-            SMARTField(label: "Charge Percentage", value: percent(charge), fraction: charge),
-            SMARTField(label: "Battery Health", value: percent(health), fraction: health),
-            SMARTField(label: "Charging With", value: String(format: "%.1f W", snapshot.chargingWatts)),
         ]
     }
 

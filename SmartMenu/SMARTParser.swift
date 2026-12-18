@@ -26,15 +26,13 @@ struct DiskSMARTSnapshot: Equatable {
 enum DiskInfo {
     static func fields(from snapshot: DiskSMARTSnapshot) -> [SMARTField] {
         [
-            SMARTField(label: "Model Number", value: snapshot.model),
-            SMARTField(label: "Temperature", value: "\(snapshot.temperatureKelvin - 273) Celsius"),
-            SMARTField(label: "Used", value: "\(snapshot.percentageUsed)%"),
-            SMARTField(label: "Available Spare", value: "\(snapshot.availableSpare)%"),
             SMARTField(label: "Data Units Read", value: dataUnits(snapshot.dataUnitsRead)),
             SMARTField(label: "Data Units Written", value: dataUnits(snapshot.dataUnitsWritten)),
+            SMARTField(label: "Used", value: "\(snapshot.percentageUsed)%"),
             SMARTField(label: "Power Cycles", value: grouped(snapshot.powerCycles)),
             SMARTField(label: "Power On Hours", value: grouped(snapshot.powerOnHours)),
             SMARTField(label: "Unsafe Shutdowns", value: grouped(snapshot.unsafeShutdowns)),
+            SMARTField(label: "Temperature", value: "\(snapshot.temperatureKelvin - 273) Celsius"),
         ]
     }
 

@@ -16,8 +16,7 @@ final class DiskInfoTests: XCTestCase {
     func testExposesExpectedLabels() {
         let labels = DiskInfo.fields(from: sample).map(\.label)
         XCTAssertEqual(labels, [
-            "Model Number", "Temperature", "Used", "Available Spare",
-            "Data Units Read", "Data Units Written", "Power Cycles",
+            "Temperature", "Data Units Read", "Data Units Written", "Used", "Power Cycles",
             "Power On Hours", "Unsafe Shutdowns",
         ])
     }
@@ -26,10 +25,8 @@ final class DiskInfoTests: XCTestCase {
         let fields = DiskInfo.fields(from: sample)
         func value(_ label: String) -> String? { fields.first { $0.label == label }?.value }
 
-        XCTAssertEqual(value("Model Number"), "APPLE SSD AP1024Z")
         XCTAssertEqual(value("Temperature"), "36 Celsius")
         XCTAssertEqual(value("Used"), "3%")
-        XCTAssertEqual(value("Available Spare"), "100%")
         XCTAssertEqual(value("Power On Hours"), "1,566")
     }
 

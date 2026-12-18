@@ -6,9 +6,11 @@ A minimal SwiftUI macOS menu bar app for system monitoring.
 
 The menu bar shows a square gauge that fills with current memory usage. Clicking it opens a panel with:
 
-- **Memory** — used / total and a live usage bar, refreshed every second.
+- **Memory** — used / total, a live usage bar, and swap used, refreshed every second.
+- **Disk** — NVMe S.M.A.R.T. health: temperature, data read and written, wear ("Used", the share of the drive's rated write endurance consumed), power-on hours, and more.
 - **Battery** — charge cycles, temperature, charge level and health, and charging power.
-- **Disk** — NVMe S.M.A.R.T. health: temperature, wear, data written, power-on hours, and more.
+
+The app version is shown in the panel header.
 
 SMART data is read directly through IOKit — no external tools, no admin rights. The UI follows the system Light/Dark appearance automatically.
 

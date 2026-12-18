@@ -29,8 +29,8 @@ struct SmartStatusView: View {
             VStack(alignment: .leading, spacing: 18) {
                 memorySection
                     .padding(.horizontal, 14)
-                batterySection
                 diskSection
+                batterySection
             }
             .padding(.vertical, 14)
 
@@ -52,10 +52,18 @@ struct SmartStatusView: View {
             Text("Smart Menu")
                 .font(.headline)
             Spacer()
+            if let version = Self.appVersion {
+                Text("v\(version)")
+                    .font(.callout.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
     }
+
+    /// `MARKETING_VERSION` from the build settings, via the generated Info.plist.
+    private static let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
 
     // MARK: - Memory
 
@@ -73,6 +81,15 @@ struct SmartStatusView: View {
             }
 
             MemoryUsageBar(fraction: memory.usedFraction)
+
+            HStack(alignment: .firstTextBaseline) {
+                Text("Swap Used")
+                    .font(.callout)
+                Spacer(minLength: 16)
+                Text(memory.swapUsedDescription)
+                    .font(.callout.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 

@@ -5,6 +5,7 @@ import SwiftUI
 final class MemoryMonitor: ObservableObject {
     @Published private(set) var usedBytes: UInt64 = 0
     @Published private(set) var totalBytes: UInt64 = ProcessInfo.processInfo.physicalMemory
+    @Published private(set) var swapUsedBytes: UInt64 = 0
 
     private var timer: Timer?
 
@@ -17,6 +18,7 @@ final class MemoryMonitor: ObservableObject {
 
     var usedDescription: String { Self.formatter.string(fromByteCount: Int64(usedBytes)) }
     var totalDescription: String { Self.formatter.string(fromByteCount: Int64(totalBytes)) }
+    var swapUsedDescription: String { Self.formatter.string(fromByteCount: Int64(swapUsedBytes)) }
 
     init() {
         start()
@@ -54,12 +56,19 @@ final class MemoryMonitor: ObservableObject {
         let wired = UInt64(stats.wire_count)
         let compressed = UInt64(stats.compressor_page_count)
         usedBytes = (appMemory + wired + compressed) * pageSize
+
+        var swap = xsw_usage()
+        var swapSize = MemoryLayout<xsw_usage>.size
+        if sysctlbyname("vm.swapusage", &swap, &swapSize, nil, 0) == 0 {
+            swapUsedBytes = swap.xsu_used
+        }
     }
 
     private static let formatter: ByteCountFormatter = {
         let formatter = ByteCountFormatter()
         formatter.countStyle = .memory
         formatter.allowedUnits = [.useGB, .useMB]
+        formatter.allowsNonnumericFormatting = false
         return formatter
     }()
 }
